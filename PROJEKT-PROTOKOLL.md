@@ -49,6 +49,10 @@ Große Sitzung: vom Übungsportal zum Lernkurs.
 1. **Neuer Trainer „Strahlensätze & zentrische Streckung“** (`strahlensaetze.html`, Farbe Lime): Themen Zentrische Streckung (k, k², k³, Kopierer-Prozent), Strahlensätze: die Figur (Verhältnisgleichungen auswählen, X-Figur, Platzhalter ergänzen), Strecken berechnen (über Kreuz, erst die ganze Strecke, drei Parallelen, Schatten-Sachaufgabe) und MSA-Prüfungsaufgaben 2011–2025 (28 Teile). Die Figuren werden als SVG gezeichnet (`StrFig`: Zentrum, zwei Strahlen, Parallelen, Beschriftungen, Hervorhebung), weil die Bilder im gelieferten Dokument aus anderen Prüfungsseiten stammten. Wo die Skizze der Prüfung Längen enthielt, die im Text fehlen, steht „Zahlen ergänzt“; Aufgaben ohne nachvollziehbare Bezeichnungen (2021 I/8, 2020 I/3, 2019 I/6, 2018, 2013, 2012 II/9, 2011 I/3, 2010) wurden weggelassen. 14 Lernkarten mit Streck-Labor und Figur-Labor (Partnerstrecke antippen).
 2. **Eingebunden** in Menü aller Seiten, Startseite (Kachel, Fortschritt, Fehlerheft), Klassenübersicht, Prüfungskatalog, Prüfungssimulation (Teil B: Strahlensätze oder Wahrscheinlichkeit im Los) und SCORM-Paket. Neues Werkzeug `tools/sync_pages.py` baut die Inline-Skripte.
 
+## 2026-12-06
+
+1. **pq-Formel immer mit Bruch**: Das p/2 steht in allen Aufgaben, Tipps, Lösungen und Lernkarten der Quadratischen Funktionen als echter Bruch (Bausteine `QP` und `QPQF` in `funktionen-kern.js`), nicht mehr als „p : 2“. Betroffen: Nullstellen, Gleichungen lösen, Schnittpunkte, quadratische Ergänzung und die Lernkarten dazu. Die Aufgabentitel nennen die Formel nicht mehr im Text, der Bruch steht in der Beschriftung des Eingabefelds.
+
 ### Offene Punkte und Ideen
 
 - Wiederholungs-Planer (gemeisterte Themen nach 7 und 30 Tagen wieder vorschlagen).

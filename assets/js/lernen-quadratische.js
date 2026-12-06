@@ -96,7 +96,7 @@ const QLNullLab = ({ onDone }) => {
                     <LnSlider label="yₛ" value={k} min={-4} max={4} onChange={setK} />
                     <div className="bg-white border border-slate-200 rounded-lg p-3 space-y-1 text-base sm:text-lg">
                         <div className="font-math">{qfNormS(P)}</div>
-                        <div className="font-math">p = −2, q = {lfS(P.c)} → (p : 2)² − q = 1 − {lfP(P.c)} = <b>{lfS(D)}</b></div>
+                        <div className="font-math">p = −2, q = {lfS(P.c)} → <QP sq /> − q = 1 − {lfP(P.c)} = <b>{lfS(D)}</b></div>
                         <div className={`font-bold ${cnt === 0 ? 'text-red-700' : cnt === 1 ? 'text-amber-700' : 'text-green-700'}`}>
                             {cnt === 0 ? 'Wert unter der Wurzel negativ → keine Nullstelle' : cnt === 1 ? 'Wert unter der Wurzel = 0 → genau eine Nullstelle (Berührpunkt)' : `Wert unter der Wurzel positiv → zwei Nullstellen: x = ${lfS(pts[0].x)} und x = ${lfS(pts[1].x)}`}
                         </div>
@@ -382,22 +382,22 @@ const QF_LEARN_BUILD = () => {
         { id: 'k1', title: 'Warum quadratische Ergänzung?',
           body: <>
             <p>Aus der Normalform <M>y = x² + 6x + 7</M> kannst du den Scheitel nicht direkt ablesen. Du brauchst die Scheitelpunktform — also wieder eine Klammer <M>(x + …)²</M>.</p>
-            <p>Die Idee: <M>x² + 6x</M> ist fast eine binomische Formel. <M>(x + 3)² = x² + 6x + 9</M> — es fehlt nur die 9. Diese Zahl „ergänzt“ man, daher der Name <b>quadratische Ergänzung</b>. Sie ist immer <M>(p : 2)²</M>: die Hälfte des x-Koeffizienten, quadriert.</p>
+            <p>Die Idee: <M>x² + 6x</M> ist fast eine binomische Formel. <M>(x + 3)² = x² + 6x + 9</M> — es fehlt nur die 9. Diese Zahl „ergänzt“ man, daher der Name <b>quadratische Ergänzung</b>. Sie ist immer <M><QP sq /></M>: die Hälfte des x-Koeffizienten, quadriert.</p>
           </>,
-          check: { q: 'Welche Zahl macht aus x² − 8x + ? eine binomische Formel?', options: opt('16', '64', '4', '−16'), correct: 0, hint: '(−8 : 2)² = (−4)² = 16. Dann ist x² − 8x + 16 = (x − 4)².' } },
+          check: { q: 'Welche Zahl macht aus x² − 8x + ? eine binomische Formel?', options: opt('16', '64', '4', '−16'), correct: 0, hint: <><span className="font-math"><QP n="−8" sq /> = (−4)² = 16</span>. Dann ist x² − 8x + 16 = (x − 4)².</> } },
         { id: 'k2', title: 'Die quadratische Ergänzung Schritt für Schritt',
           body: <>
             <p>Du darfst die Ergänzung nicht einfach dazuaddieren — das würde die Parabel verändern. Deshalb addierst du sie und ziehst sie <b>sofort wieder ab</b>. So bleibt alles gleich, aber du kannst eine Klammer bilden.</p>
           </>,
           widget: (p) => <LnSteps onDone={p.onDone} lines={[
-            { f: 'y = x² + 6x + 7', e: 'p = 6, also (6 : 2)² = 9' },
+            { f: 'y = x² + 6x + 7', e: <>p = 6, also <span className="font-math"><QP n="6" sq /> = 9</span></> },
             { f: 'y = x² + 6x + 9 − 9 + 7', e: '9 ergänzen und sofort wieder abziehen' },
             { f: 'y = (x + 3)² − 9 + 7', e: 'x² + 6x + 9 ist (x + 3)²' },
             { f: 'y = (x + 3)² − 2', e: 'zusammenfassen → S(−3 | −2)' }]} />,
-          check: { q: 'Welchen Scheitel hat y = x² − 4x + 1?', options: opt('S(2 | −3)', 'S(−2 | −3)', 'S(2 | 5)', 'S(4 | 1)'), correct: 0, hint: '(−4 : 2)² = 4: y = x² − 4x + 4 − 4 + 1 = (x − 2)² − 3.' } },
-        { id: 'k3', title: 'Die Abkürzung: xₛ = −p : 2',
+          check: { q: 'Welchen Scheitel hat y = x² − 4x + 1?', options: opt('S(2 | −3)', 'S(−2 | −3)', 'S(2 | 5)', 'S(4 | 1)'), correct: 0, hint: <><span className="font-math"><QP n="−4" sq /> = 4</span>: y = x² − 4x + 4 − 4 + 1 = (x − 2)² − 3.</> } },
+        { id: 'k3', title: 'Die Abkürzung für xₛ',
           body: <>
-            <p>Schau dir das Ergebnis an: Bei <M>y = x² + 6x + 7</M> ist <M>xₛ = −3</M>, also genau <M>−p : 2</M>. Das gilt immer! Die y-Koordinate bekommst du, indem du xₛ in die Gleichung einsetzt: <M>yₛ = (−3)² + 6 · (−3) + 7 = 9 − 18 + 7 = −2</M>.</p>
+            <p>Schau dir das Ergebnis an: Bei <M>y = x² + 6x + 7</M> ist <M>xₛ = −3</M>, also genau <M>−<QP /></M>. Das gilt immer! Die y-Koordinate bekommst du, indem du xₛ in die Gleichung einsetzt: <M>yₛ = (−3)² + 6 · (−3) + 7 = 9 − 18 + 7 = −2</M>.</p>
             <p>Diese Abkürzung ist gut zum Kontrollieren. In der Prüfung steht aber meist „Bestimme rechnerisch“ — dann wird die quadratische Ergänzung als Rechenweg erwartet.</p>
           </>,
           check: { q: 'Welchen Scheitel hat y = x² + 10x + 20?', options: opt('S(−5 | −5)', 'S(5 | −5)', 'S(−5 | 20)', 'S(−10 | 20)'), correct: 0, hint: 'xₛ = −10 : 2 = −5. yₛ = 25 − 50 + 20 = −5.' } },
@@ -408,7 +408,7 @@ const QF_LEARN_BUILD = () => {
           widget: (p) => <LnSteps onDone={p.onDone} lines={[
             { f: 'y = −x² + 4x − 1', e: 'Normalform' },
             { f: 'y = −(x² − 4x) − 1', e: '−1 ausklammern: Vorzeichen des x-Terms dreht sich' },
-            { f: 'y = −(x² − 4x + 4 − 4) − 1', e: 'in der Klammer (−4 : 2)² = 4 ergänzen und abziehen' },
+            { f: 'y = −(x² − 4x + 4 − 4) − 1', e: <>in der Klammer <span className="font-math"><QP n="−4" sq /> = 4</span> ergänzen und abziehen</> },
             { f: 'y = −((x − 2)² − 4) − 1', e: 'binomische Formel bilden' },
             { f: 'y = −(x − 2)² + 4 − 1', e: 'Minus vor der Klammer: aus −4 wird +4' },
             { f: 'y = −(x − 2)² + 3', e: 'S(2 | 3), nach unten geöffnet' }]} />,
@@ -417,7 +417,7 @@ const QF_LEARN_BUILD = () => {
           body: <>
             <p>Mit dem Scheitel weißt du sofort, wo die Parabel liegt. Du kannst sie zeichnen, und du kannst Fragen beantworten wie: „Schneidet die Parabel die x-Achse?“ Eine nach oben geöffnete Parabel mit Scheitel <b>über</b> der x-Achse (yₛ &gt; 0) kommt nie bis zur x-Achse hinunter — sie hat keine Nullstellen.</p>
           </>,
-          merke: <>Normalform → Scheitelpunktform: 1. Bei Minus vor x² zuerst −1 ausklammern. 2. (p : 2)² ergänzen und sofort abziehen. 3. Binomische Formel bilden, Zahlen zusammenfassen. Kontrolle: xₛ = −p : 2.</>,
+          merke: <>Normalform → Scheitelpunktform: 1. Bei Minus vor x² zuerst −1 ausklammern. 2. <M><QP sq /></M> ergänzen und sofort abziehen. 3. Binomische Formel bilden, Zahlen zusammenfassen. Kontrolle: <M>xₛ = −<QP /></M>.</>,
           check: { q: 'Eine nach oben geöffnete Normalparabel hat den Scheitel S(1 | 2). Wie viele Nullstellen hat sie?', options: [<span>keine</span>, <span>genau eine</span>, <span>zwei</span>], correct: 0, hint: 'Der tiefste Punkt liegt bei y = 2, also über der x-Achse. Die Parabel erreicht die x-Achse nicht.' } }
     ]};
 
@@ -431,21 +431,21 @@ const QF_LEARN_BUILD = () => {
           check: { q: 'Was gilt an einer Nullstelle?', options: opt('y = 0', 'x = 0', 'x = y'), correct: 0, hint: 'Auf der x-Achse hat jeder Punkt die y-Koordinate 0.' } },
         { id: 'k2', title: 'Die pq-Formel',
           body: <>
-            <p>Setzt du y = 0, entsteht eine Gleichung der Form <M>x² + px + q = 0</M>. Die löst die <b>pq-Formel</b> aus der Formelsammlung: <M>x₁,₂ = −p : 2 ± √((p : 2)² − q)</M>. Dabei ist p die Zahl vor dem x und q die Zahl ohne x — <b>mit Vorzeichen</b>!</p>
+            <p>Setzt du y = 0, entsteht eine Gleichung der Form <M>x² + px + q = 0</M>. Die löst die <b>pq-Formel</b> aus der Formelsammlung: <QPQF />. Dabei ist p die Zahl vor dem x und q die Zahl ohne x — <b>mit Vorzeichen</b>!</p>
             <p>Beispiel <M>x² − 2x − 8 = 0</M>: p = −2, q = −8.</p>
           </>,
           widget: (p) => <LnSteps onDone={p.onDone} lines={[
-            { f: 'x₁,₂ = 1 ± √(1² − (−8))', e: '−p : 2 = 1, (p : 2)² = 1, q = −8 einsetzen' },
+            { f: 'x₁,₂ = 1 ± √(1² − (−8))', e: <>−<QP /> = 1, <span className="font-math"><QP sq /> = 1</span>, q = −8 einsetzen</> },
             { f: 'x₁,₂ = 1 ± √9 = 1 ± 3', e: 'Wert unter der Wurzel: 1 + 8 = 9' },
             { f: 'x₁ = 4 und x₂ = −2', e: 'einmal plus, einmal minus' }]} />,
           check: { q: 'Welche Werte haben p und q bei x² + 6x − 7 = 0?', options: opt('p = 6, q = −7', 'p = −6, q = 7', 'p = 6, q = 7', 'p = 3, q = −7'), correct: 0, hint: 'p steht vor dem x (hier +6), q ist die Zahl ohne x (hier −7). Vorzeichen mitnehmen!' } },
         { id: 'k3', title: 'Zwei, eine oder keine Lösung',
           body: <>
-            <p>Entscheidend ist der <b>Wert unter der Wurzel</b> <M>(p : 2)² − q</M>:</p>
+            <p>Entscheidend ist der <b>Wert unter der Wurzel</b> <M><QP sq /> − q</M>:</p>
             <p>Ist er <b>positiv</b>, gibt es zwei Lösungen (plus und minus). Ist er <b>0</b>, gibt es genau eine Lösung, denn √0 = 0 — die Parabel berührt die x-Achse im Scheitel. Ist er <b>negativ</b>, gibt es keine Lösung, denn aus einer negativen Zahl kann man keine Wurzel ziehen — die Parabel kommt nicht bis zur x-Achse.</p>
             <p>Genau das verlangt die Prüfungsaufgabe „Zeige, dass die Parabel die x-Achse nicht schneidet“: Rechne den Wert unter der Wurzel aus und zeige, dass er negativ ist.</p>
           </>,
-          check: { q: 'Wie viele Lösungen hat x² + 2x + 5 = 0?', options: [<span>keine, denn 1 − 5 = −4 ist negativ</span>, <span>genau eine, denn 1 − 5 ≠ 0</span>, <span>zwei, denn 1 + 5 = 6</span>], correct: 0, hint: '(p : 2)² − q = (2 : 2)² − 5 = 1 − 5 = −4.' } },
+          check: { q: 'Wie viele Lösungen hat x² + 2x + 5 = 0?', options: [<span>keine, denn 1 − 5 = −4 ist negativ</span>, <span>genau eine, denn 1 − 5 ≠ 0</span>, <span>zwei, denn 1 + 5 = 6</span>], correct: 0, hint: <span className="font-math"><QP sq /> − q = <QP n="2" sq /> − 5 = 1 − 5 = −4</span> } },
         { id: 'k4', title: 'Wenn vor x² ein Minus steht',
           body: <>
             <p>Die pq-Formel funktioniert nur, wenn vor <M>x²</M> eine 1 steht. Bei <M>−x² + 4x − 3 = 0</M> multiplizierst du deshalb zuerst die ganze Gleichung mit <M>(−1)</M>: Alle Vorzeichen drehen sich um.</p>
@@ -458,9 +458,9 @@ const QF_LEARN_BUILD = () => {
           check: { q: 'Wie lautet −x² + 2x + 8 = 0 nach dem Multiplizieren mit (−1)?', options: opt('x² − 2x − 8 = 0', 'x² + 2x + 8 = 0', 'x² − 2x + 8 = 0', '−x² − 2x − 8 = 0'), correct: 0, hint: 'Jede Zahl wechselt das Vorzeichen, auch die 8.' } },
         { id: 'k5', title: 'Nullstellen und Scheitel',
           body: <>
-            <p>Wegen der Symmetrie liegt der Scheitel immer <b>genau in der Mitte</b> zwischen den beiden Nullstellen. Bei den Nullstellen 1 und 3 ist <M>xₛ = 2</M>. Das ist eine gute Kontrolle: Passt die Mitte nicht zu <M>−p : 2</M>, hast du dich verrechnet.</p>
+            <p>Wegen der Symmetrie liegt der Scheitel immer <b>genau in der Mitte</b> zwischen den beiden Nullstellen. Bei den Nullstellen 1 und 3 ist <M>xₛ = 2</M>. Das ist eine gute Kontrolle: Passt die Mitte nicht zu <M>−<QP /></M>, hast du dich verrechnet.</p>
           </>,
-          merke: <>Nullstellen: y = 0 setzen. Falls Minus vor x²: mit (−1) multiplizieren. pq-Formel: <M>x₁,₂ = −p : 2 ± √((p : 2)² − q)</M>. Wert unter der Wurzel positiv → zwei, null → eine, negativ → keine Nullstelle.</>,
+          merke: <>Nullstellen: y = 0 setzen. Falls Minus vor x²: mit (−1) multiplizieren. pq-Formel: <QPQF />. Wert unter der Wurzel positiv → zwei, null → eine, negativ → keine Nullstelle.</>,
           check: { q: 'Eine Parabel hat die Nullstellen 1 und 5. Wo liegt xₛ?', options: opt('xₛ = 3', 'xₛ = 2', 'xₛ = 4', 'xₛ = 6'), correct: 0, hint: 'Die Mitte von 1 und 5 ist (1 + 5) : 2 = 3.' } }
     ]};
 
@@ -565,7 +565,7 @@ const QF_LEARN_BUILD = () => {
             <p>Der Wert unter der Wurzel entscheidet wieder: Ist er <b>0</b>, gibt es genau eine Lösung — die Gerade <b>berührt</b> die Parabel in einem Punkt (Berührpunkt). Ist er <b>negativ</b>, gibt es keine Lösung — Gerade und Parabel haben <b>keinen gemeinsamen Punkt</b>.</p>
             <p>Prüfungsaufgaben wie „Zeige rechnerisch, dass g keinen gemeinsamen Punkt mit p hat“ löst du also so: gleichsetzen, pq-Formel ansetzen, negativen Wert unter der Wurzel zeigen.</p>
           </>,
-          check: { q: 'Beim Gleichsetzen kommt unter der Wurzel 0 heraus. Was bedeutet das?', options: [<span>Die Gerade berührt die Parabel in genau einem Punkt</span>, <span>Es gibt zwei Schnittpunkte</span>, <span>Es gibt keinen gemeinsamen Punkt</span>], correct: 0, hint: '√0 = 0, also gibt es nur eine Lösung: x = −p : 2.' } },
+          check: { q: 'Beim Gleichsetzen kommt unter der Wurzel 0 heraus. Was bedeutet das?', options: [<span>Die Gerade berührt die Parabel in genau einem Punkt</span>, <span>Es gibt zwei Schnittpunkte</span>, <span>Es gibt keinen gemeinsamen Punkt</span>], correct: 0, hint: <>√0 = 0, also gibt es nur eine Lösung: <span className="font-math">x = −<QP /></span>.</> } },
         { id: 'k5', title: 'Gerade erst umformen',
           body: <>
             <p>Manchmal ist die Gerade nicht in der Form y = mx + t gegeben, z. B. <M>g: 2y + 4x = 6</M>. Dann stellst du zuerst nach y um: <M>2y = −4x + 6</M>, dann durch 2 teilen: <M>y = −2x + 3</M>. Erst danach kannst du gleichsetzen.</p>

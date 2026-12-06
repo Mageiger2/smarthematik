@@ -148,8 +148,8 @@ Q.vertexFromNorm = (P, sName = 'S', opts = {}) => {
             solution: `y = −(x² ${qfSg(bb)}x) ${P.c < 0 ? '−' : '+'} ${lfS(Math.abs(P.c))}`
         });
     }
-    steps.push(S.calc('Berechne die quadratische Ergänzung (p : 2)².', <span className="font-math">(<V>p</V> : 2)²</span>, lfR((bb / 2) * (bb / 2)),
-        `p = ${lfS(bb)}. Halbiere p (${lfS(bb / 2)}) und quadriere das Ergebnis.`, `(${lfS(bb)} : 2)² = ${lfS((bb / 2) * (bb / 2))}`));
+    steps.push(S.calc('Berechne die quadratische Ergänzung.', <QP sq />, lfR((bb / 2) * (bb / 2)),
+        `p = ${lfS(bb)}. Halbiere p (${lfS(bb / 2)}) und quadriere das Ergebnis.`, <span className="font-math"><QP n={lfS(bb)} sq /> = {lfS((bb / 2) * (bb / 2))}</span>));
     steps.push(Q.vertForm(P.a, S0.x, S0.y, P.n, 'Schreibe die Scheitelpunktform auf.'));
     const vf = steps[steps.length - 1];
     vf.hint = P.a > 0
@@ -170,14 +170,14 @@ Q.pqCore = (p, q, xNames = ['x₁', 'x₂'], opts = {}) => {
     const D = lfR((p / 2) * (p / 2) - q);
     const W = QF_COUNT[opts.what || 'loesung'];
     const steps = [];
-    steps.push(S.calc('Berechne den Wert unter der Wurzel: (p : 2)² − q.', <span className="font-math">(<V>p</V> : 2)² − <V>q</V></span>, D,
-        `pq-Formel: x₁,₂ = −p : 2 ± √((p : 2)² − q). Hier ist p = ${lfS(p)} und q = ${lfS(q)}: (${lfS(p)} : 2)² − ${lfP(q)} = ${lfS((p / 2) ** 2)} − ${lfP(q)}.`, `(${lfS(p / 2)})² − ${lfP(q)} = ${lfS(D)}`));
+    steps.push(S.calc('Berechne den Wert unter der Wurzel.', <span className="font-math"><QP sq /> − <V>q</V></span>, D,
+        <>pq-Formel: <QPQF />. Hier ist p = {lfS(p)} und q = {lfS(q)}: <span className="font-math"><QP n={lfS(p)} sq /> − {lfP(q)} = {lfS((p / 2) ** 2)} − {lfP(q)}</span>.</>, `(${lfS(p / 2)})² − ${lfP(q)} = ${lfS(D)}`));
     const cnt = D < -1e-9 ? 0 : Math.abs(D) < 1e-9 ? 1 : 2;
     const why = ['Wert unter der Wurzel negativ', 'Wert unter der Wurzel = 0', 'Wert unter der Wurzel positiv'];
     steps.push(S.select(W.goal, W.n.map((t, i) => <span>{t} <span className="text-slate-500">({why[i]})</span></span>),
         cnt, `Der Wert unter der Wurzel ist ${lfS(D)}. Ist er negativ, kann man keine Wurzel ziehen → ${W.n[0]}. Ist er 0 → ${W.n[1]}. Ist er positiv → ${W.n[2]}.`, W.n[cnt], true));
     if (cnt === 1) {
-        steps.push(S.calc('Berechne die Lösung.', <V>x</V>, lfR(-p / 2), `Die Wurzel ist 0, also x = −p : 2 = ${lfS(-p / 2)}.`, `x = ${lfS(-p / 2)}`));
+        steps.push(S.calc('Berechne die Lösung.', <V>x</V>, lfR(-p / 2), <>Die Wurzel ist 0, also x = −<QP /> = {lfS(-p / 2)}.</>, `x = ${lfS(-p / 2)}`));
     } else if (cnt === 2) {
         const r = Math.sqrt(D), x1 = lfR(-p / 2 + r), x2 = lfR(-p / 2 - r);
         steps.push({

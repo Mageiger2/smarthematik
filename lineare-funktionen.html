@@ -1732,6 +1732,21 @@ const lfParseEq = (str) => {
 // 1. DARSTELLUNG (reines JSX)
 // ==========================================
 const V = ({ children }) => <span className="font-math-italic">{children}</span>;
+// p/2 der pq-Formel immer als Bruch: n = Zahl oder Term im Zähler (Standard: p), sq = in Klammern quadriert
+const QP = ({ n, sq }) => {
+    const f = <Frac top={n === undefined ? <V>p</V> : n} bot={2} />;
+    return sq ? <span className="whitespace-nowrap font-math"><span className="text-[1.5em] leading-none align-middle font-light">(</span>{f}<span className="text-[1.5em] leading-none align-middle font-light">)</span>²</span> : f;
+};
+// komplette pq-Formel x₁,₂ = −p/2 ± √((p/2)² − q)
+const QPQF = () => <span className="font-math whitespace-nowrap"><V>x</V>₁,₂ = −<QP /> ± √(<QP sq /> − <V>q</V>)</span>;
+// Text einer Lösung (auch mit Bruch-Bausteinen) für den Lösungsweg zum Kopieren
+const fkText = (node) => {
+    if (node == null || node === false) return '';
+    if (typeof node === 'string' || typeof node === 'number') return String(node);
+    if (Array.isArray(node)) return node.map(fkText).join('');
+    if (node.type === Frac) return `${fkText(node.props.top)}/${fkText(node.props.bot)}`;
+    return node.props ? fkText(node.props.children) : '';
+};
 
 // Zahl (ggf. als Bruch gestapelt)
 const Z = ({ v, frac }) => {
@@ -2191,7 +2206,7 @@ const LfStepRunner = ({ task, tc, onWrong, onSolved, onSolutionShown, onNext, ne
 
     const solutionWay = () => task.steps.map((s0, i) => {
         const s = viewStep(s0, i);
-        const sol = typeof s.solution === 'string' ? s.solution : '';
+        const sol = fkText(s.solution);
         return `Schritt ${i + 1}: ${s.goal}${sol ? `\n   → ${sol}` : ''}`;
     }).join('\n\n');
 
